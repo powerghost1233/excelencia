@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consultoría Empresarial | David Milán</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #030407;
+      --black-2: #080b10;
+      --navy: #071f45;
+      --navy-2: #0b2f66;
+      --gold: #c9a74d;
+      --gold-soft: #f1d98a;
+      --white: #ffffff;
+      --ivory: #f6efe0;
+      --muted: #b9c1ce;
+      --line: rgba(241,217,138,.25);
+      --shadow: 0 40px 140px rgba(0,0,0,.62);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--white);
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(241,217,138,.16), transparent 24%),
+        radial-gradient(circle at 90% 10%, rgba(11,47,102,.95), transparent 32%),
+        linear-gradient(135deg, #020305 0%, #070a0f 45%, #071f45 100%);
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(circle at center, black, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: min(1220px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      backdrop-filter: blur(22px);
+      background: rgba(3,4,7,.72);
+      border-bottom: 1px solid rgba(241,217,138,.1);
+    }
+
+    .nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--white);
+    }
+
+    .mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(241,217,138,.4);
+      display: grid;
+      place-items: center;
+      font-family: 'Cinzel', serif;
+      color: var(--gold-soft);
+      background: rgba(241,217,138,.06);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 14px;
+      letter-spacing: .16em;
+    }
+
+    .brand-text small {
+      display: block;
+      color: var(--gold-soft);
+      font-size: 10px;
+      letter-spacing: .22em;
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 160px 0 100px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: 'ENTERPRISE';
+      position: absolute;
+      top: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(80px, 14vw, 220px);
+      font-family: 'Cinzel', serif;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(241,217,138,.08);
+      letter-spacing: .12em;
+      white-space: nowrap;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 70px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 26px;
+      color: var(--gold-soft);
+      font-size: 12px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--gold-soft);
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(52px, 8vw, 110px);
+      line-height: .94;
+      margin-bottom: 24px;
+      color: var(--ivory);
+    }
+
+    h1 span {
+      display: block;
+      background: linear-gradient(135deg, var(--gold-soft), #fff2bf, var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: #dce4ef;
+      font-size: clamp(18px, 2vw, 23px);
+      line-height: 1.8;
+      max-width: 700px;
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      min-height: 56px;
+      padding: 0 26px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      text-decoration: none;
+      transition: .25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: #040506;
+      box-shadow: 0 20px 70px rgba(201,167,77,.28);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(241,217,138,.25);
+      color: var(--white);
+      background: rgba(255,255,255,.04);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 640px;
+      border-radius: 46px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(241,217,138,.22), transparent 36%),
+        linear-gradient(150deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      border: 1px solid rgba(241,217,138,.3);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      inset: 26px;
+      border-radius: 32px;
+      border: 1px solid rgba(241,217,138,.15);
+    }
+
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,.82));
+    }
+
+    .hero-card-content {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 40px;
+    }
+
+    .hero-card-content h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      margin-bottom: 14px;
+    }
+
+    .hero-card-content p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 16px;
+      margin-bottom: 0;
+    }
+
+    .section {
+      padding: 110px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto 60px;
+    }
+
+    .section-title h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(40px, 5vw, 72px);
+      margin-bottom: 22px;
+      color: var(--ivory);
+    }
+
+    .section-title p {
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 18px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      padding: 36px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+      border: 1px solid rgba(255,255,255,.08);
+      transition: .3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: -70px;
+      right: -70px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(241,217,138,.08);
+      filter: blur(18px);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(241,217,138,.3);
+    }
+
+    .service-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      margin-bottom: 16px;
+      color: var(--ivory);
+      line-height: 1.05;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 26px;
+    }
+
+    .price {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--gold-soft);
+      margin-bottom: 10px;
+    }
+
+    .price small {
+      display: block;
+      font-size: 13px;
+      color: rgba(255,255,255,.55);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .service-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .service-list div {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.06);
+      color: rgba(255,255,255,.8);
+      font-size: 14px;
+    }
+
+    .premium-banner {
+      margin-top: 70px;
+      padding: 70px;
+      border-radius: 44px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(241,217,138,.2), transparent 36%),
+        linear-gradient(135deg, rgba(7,31,69,.8), rgba(3,4,7,.92));
+      border: 1px solid rgba(241,217,138,.28);
+      box-shadow: var(--shadow);
+    }
+
+    .premium-banner h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(36px, 5vw, 72px);
+      line-height: 1.08;
+      margin-bottom: 20px;
+    }
+
+    .premium-banner p {
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0 auto 34px;
+      line-height: 1.8;
+      font-size: 18px;
+    }
+
+    .contact {
+      padding: 80px;
+      border-radius: 48px;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(241,217,138,.18), transparent 28%),
+        linear-gradient(135deg, rgba(7,31,69,.92), rgba(3,4,7,.94));
+      border: 1px solid rgba(241,217,138,.28);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr .9fr;
+      gap: 50px;
+    }
+
+    .contact h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(38px, 5vw, 68px);
+      margin-bottom: 22px;
+      color: var(--ivory);
+      line-height: 1.04;
+    }
+
+    .contact p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 17px;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 17px 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.06);
+      color: var(--white);
+      font-family: inherit;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    footer {
+      padding: 50px 0;
+      border-top: 1px solid rgba(241,217,138,.1);
+      color: rgba(255,255,255,.62);
+      margin-top: 110px;
+      font-size: 13px;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    @media (max-width: 1020px) {
+      .hero-grid,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact {
+        padding: 36px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        padding-top: 120px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-card {
+        min-height: 420px;
+      }
+
+      .service-card,
+      .premium-banner {
+        padding: 30px;
+      }
+
+      .contact {
+        border-radius: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header>
+      <div class="container nav">
+        <a href="#" class="brand">
+          <div class="mark">DM</div>
+          <div class="brand-text">
+            <strong>DAVID MILÁN</strong>
+            <small>Enterprise Consulting</small>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    <main>
+
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">Consultoría empresarial premium</div>
+            <h1>EXCELENCIA <span>EMPRESARIAL</span></h1>
+            <p>
+              Consultoría psicológica estratégica para empresas, líderes y organizaciones que buscan rendimiento, liderazgo, comunicación y una cultura corporativa de alto nivel.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#contacto" class="btn btn-primary">Solicitar propuesta privada</a>
+              <a href="#servicios" class="btn btn-secondary">Ver servicios</a>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-card-content">
+              <h3>Human Excellence Consulting</h3>
+              <p>
+                Estrategia psicológica, liderazgo y alto rendimiento aplicados al entorno corporativo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="servicios" class="section">
+        <div class="container">
+          <div class="section-title">
+            <h2>Servicios y tarifas</h2>
+            <p>
+              Programas premium adaptados a empresas, equipos directivos y organizaciones que desean potenciar rendimiento, liderazgo y excelencia humana.
+            </p>
+          </div>
+
+          <div class="services-grid">
+
+            <article class="service-card">
+              <h3>Liderazgo ejecutivo</h3>
+              <p>
+                Entrenamiento psicológico estratégico para CEOs, directivos y líderes empresariales.
+              </p>
+
+              <div class="price">
+                1.500€
+                <small>Programa intensivo mensual</small>
+              </div>
+
+              <div class="service-list">
+                <div>Liderazgo y comunicación</div>
+                <div>Toma de decisiones</div>
+                <div>Gestión de presión</div>
+                <div>Claridad estratégica</div>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <h3>Rendimiento corporativo</h3>
+              <p>
+                Optimización del rendimiento psicológico y operativo de equipos y departamentos.
+              </p>
+
+              <div class="price">
+                3.500€
+                <small>Consultoría empresarial</small>
+              </div>
+
+              <div class="service-list">
+                <div>Motivación y productividad</div>
+                <div>Gestión emocional</div>
+                <div>Trabajo en equipo</div>
+                <div>Cultura de excelencia</div>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <h3>Conferencias premium</h3>
+              <p>
+                Conferencias exclusivas sobre liderazgo, comunicación y excelencia mental.
+              </p>
+
+              <div class="price">
+                2.000€
+                <small>Evento corporativo</small>
+              </div>
+
+              <div class="service-list">
+                <div>Eventos empresariales</div>
+                <div>TED-style premium</div>
+                <div>Motivación y liderazgo</div>
+                <div>Formato presencial u online</div>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <h3>Mentoría empresarial</h3>
+              <p>
+                Acompañamiento privado para empresarios y perfiles de alto rendimiento.
+              </p>
+
+              <div class="price">
+                4.500€
+                <small>Programa trimestral</small>
+              </div>
+
+              <div class="service-list">
+                <div>Sesiones privadas</div>
+                <div>Seguimiento estratégico</div>
+                <div>Productividad avanzada</div>
+                <div>Optimización mental</div>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <h3>Formación in-company</h3>
+              <p>
+                Programas internos de desarrollo psicológico y rendimiento para equipos.
+              </p>
+
+              <div class="price">
+                Desde 5.000€
+                <small>Adaptado a empresa</small>
+              </div>
+
+              <div class="service-list">
+                <div>Comunicación</div>
+                <div>Gestión del estrés</div>
+                <div>Liderazgo</div>
+                <div>Mindset corporativo</div>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <h3>Consultoría premium VIP</h3>
+              <p>
+                Servicio confidencial de alto nivel para empresarios y clientes exclusivos.
+              </p>
+
+              <div class="price">
+                Presupuesto privado
+                <small>Servicio selectivo</small>
+              </div>
+
+              <div class="service-list">
+                <div>Atención prioritaria</div>
+                <div>Disponibilidad premium</div>
+                <div>Estrategia personalizada</div>
+                <div>Máxima confidencialidad</div>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="premium-banner">
+            <h2>Psicología estratégica para empresas que buscan más.</h2>
+            <p>
+              La excelencia empresarial comienza en la mente de las personas que lideran, comunican y toman decisiones.
+            </p>
+            <a href="#contacto" class="btn btn-primary">Solicitar reunión privada</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacto" class="section">
+        <div class="container contact">
+          <div>
+            <div class="eyebrow">Contacto empresarial</div>
+            <h2>Solicita una propuesta estratégica.</h2>
+            <p>
+              Contacta para programas empresariales, liderazgo ejecutivo, formación premium o consultoría privada.
+            </p>
+          </div>
+
+          <form onsubmit="sendWhatsApp(event)">
+            <input id="name" type="text" placeholder="Nombre" required>
+            <input id="company" type="text" placeholder="Empresa">
+            <input id="email" type="email" placeholder="Email">
+
+            <select id="service">
+              <option>Liderazgo ejecutivo</option>
+              <option>Rendimiento corporativo</option>
+              <option>Conferencias premium</option>
+              <option>Mentoría empresarial</option>
+              <option>Formación in-company</option>
+              <option>Consultoría VIP</option>
+            </select>
+
+            <textarea id="message" placeholder="Cuéntame brevemente qué necesita tu empresa"></textarea>
+
+            <button class="btn btn-primary" type="submit">
+              Solicitar reunión por WhatsApp
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="container footer-row">
+        <div>© <span id="year"></span> DAVID MILÁN · Enterprise Consulting</div>
+        <div>Leadership · Strategy · Human Excellence</div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function sendWhatsApp(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const company = document.getElementById('company').value;
+      const email = document.getElementById('email').value;
+      const service = document.getElementById('service').value;
+      const message = document.getElementById('message').value;
+
+      const phone = '34684721836';
+
+      const text = `Hola David, soy ${name}.%0AEmpresa: ${company}%0AEmail: ${email}%0A%0AServicio:%0A${service}%0A%0AMensaje:%0A${message}`;
+
+      window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
+    }
+  </script>
+</body>
+</html>
